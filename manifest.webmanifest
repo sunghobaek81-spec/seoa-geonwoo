@@ -1,0 +1,16 @@
+{
+  "name": "서아 · 건우 보관함",
+  "short_name": "서아건우 보관함",
+  "description": "서아와 건우의 학교·유치원 영상을 모아 둔 가족 전용 영상 앨범",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFDF8",
+  "theme_color": "#FFFDF8",
+  "icons": [
+    { "src": "assets/icon-192.png?v=1", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png?v=1", "sizes": "512x512", "type": "image/png" }
+  ]
+}
