@@ -1,5 +1,5 @@
 /* ============================================================
-   서아 · 건우 보관함 — 영상 목록 (v1.0 · 2026-12-27)
+   서아 · 건우 보관함 — 영상 목록 (v1.3 · 2026-12-28)
    ------------------------------------------------------------
    새 영상은 아래 videos 배열 맨 앞에 덩어리 하나만 추가하고
    version을 0.1 올리면 끝. 카드·히어로·칩 개수는 자동 계산됩니다.
@@ -32,8 +32,8 @@
      isNew     : true 면 NEW 배지 표시
    ============================================================ */
 window.SG_DATA = {
-  version: "1.2",
-  updated: "2026-12-27",
+  version: "1.3",
+  updated: "2026-12-28",
   chips: ["전체", "서아", "건우", "학교·유치원", "체스대회"],
   videos: [
     {
@@ -52,7 +52,7 @@ window.SG_DATA = {
       heroCaption: "4학년 3반의 소중한 기록",
       meta: "송명초",
       memo: "유튜브 일부 공개 (원본은 드라이브 # [새채널] 보관)",
-      isNew: true
+      isNew: false
     },
     {
       id: "geonwoo-kkumnarae-5",
@@ -70,7 +70,7 @@ window.SG_DATA = {
       heroCaption: "꿈나래 5반의 하루",
       meta: "유치원",
       memo: "유튜브 일부 공개 (원본은 드라이브 # [새채널] 보관)",
-      isNew: true
+      isNew: false
     },
     {
       id: "geonwoo-bubble-comic",
@@ -107,6 +107,24 @@ window.SG_DATA = {
       meta: "건우",
       memo: "",
       isNew: false
+    },
+    {
+      id: "geonwoo-2025-memories",
+      title: "건우 2025년 유치원 추억영상",
+      date: "2025-12",
+      who: "건우",
+      tags: ["건우", "학교·유치원"],
+      format: "youtube",
+      kind: "3:27",
+      youtubeId: "eseCze5RiTU",
+      link: "https://youtu.be/eseCze5RiTU",
+      thumb: "https://i.ytimg.com/vi/eseCze5RiTU/hqdefault.jpg",
+      theme: "purple",
+      heroBadge: "건우 · 꿈유치원",
+      heroCaption: "2025년 유치원의 소중한 추억",
+      meta: "유치원",
+      memo: "유튜브 일부 공개 (원본은 드라이브 # [새채널] 보관)",
+      isNew: true
     }
   ],
   /* 아직 영상이 없는 칸에 보여 주는 ‘예정’ 카드 (체스대회·가족 여행 등) */
