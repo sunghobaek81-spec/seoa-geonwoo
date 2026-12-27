@@ -124,14 +124,15 @@ h1 .dot{color:var(--coral)}
 /* 2열 앨범 그리드 */
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .grid:empty{display:none}
-.vcard{display:flex;flex-direction:column;width:100%;padding:0;overflow:hidden;border:1.5px solid var(--line);border-radius:22px;background:#fff;text-align:left;box-shadow:0 8px 20px -14px rgba(150,100,60,.26);animation:rise .3s ease both}
+.vcard{display:flex;flex-direction:column;width:100%;padding:0;overflow:hidden;border:1.5px solid var(--line);border-radius:20px;background:#fff;text-align:left;text-decoration:none;color:inherit;box-shadow:0 8px 20px -14px rgba(150,100,60,.26);animation:rise .3s ease both;transition:transform .12s ease}
+.vcard:active{transform:scale(.98)}
 .vcard.static{cursor:default}
-.vthumb{position:relative;display:block;aspect-ratio:338/134;overflow:hidden}
-.vthumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 58%,rgba(0,0,0,.12) 100%);pointer-events:none}
-.vtag{position:absolute;left:9px;top:9px;z-index:2;background:rgba(22,19,17,.9);color:#fff;font-size:10px;font-weight:800;letter-spacing:-.1px;padding:4px 9px;border-radius:999px}
-.play.sm{width:32px;height:32px;box-shadow:0 4px 10px rgba(100,50,20,.2)}
-.play.sm svg{width:15px;height:15px;margin-left:2px}
-.vbadge{position:absolute;right:9px;bottom:8px;z-index:2;background:rgba(30,27,24,.92);color:#fff;font-size:9.5px;font-weight:800;letter-spacing:.1px;padding:3px 8px;border-radius:7px}
+.vthumb{position:relative;display:block;aspect-ratio:16/9;overflow:hidden}
+.vthumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 58%,rgba(0,0,0,.18) 100%);pointer-events:none}
+.vtag{position:absolute;left:8px;top:8px;z-index:2;background:rgba(22,19,17,.86);color:#fff;font-size:10px;font-weight:800;letter-spacing:-.1px;padding:3px 8px;border-radius:999px}
+.play.sm{width:30px;height:30px;background:rgba(255,255,255,.82);box-shadow:0 3px 8px rgba(0,0,0,.18)}
+.play.sm svg{width:13px;height:13px;margin-left:2px}
+.vbadge{position:absolute;right:8px;bottom:7px;z-index:2;background:rgba(22,19,17,.86);color:#fff;font-size:9.5px;font-weight:800;letter-spacing:.1px;padding:2.5px 7px;border-radius:6px}
 .vbody{display:flex;flex-direction:column;flex:1;padding:10px 11px 11px}
 .vtitle{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13.5px;font-weight:800;line-height:1.34;letter-spacing:-.35px;color:var(--ink);word-break:keep-all}
 .vmeta{margin-top:auto;padding-top:7px;font-size:11.5px;color:#8A7F74;letter-spacing:-.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -187,11 +188,6 @@ h1 .dot{color:var(--coral)}
   <nav class="chips" id="chips" aria-label="영상 필터"></nav>
 
   <main>
-    <section class="hero-sec" id="heroSec" aria-labelledby="heroTitle">
-      <div class="sec"><h2 id="heroTitle">최신 올라온 이야기</h2><span class="side" id="heroMonth"></span></div>
-      <div id="heroSlot"></div>
-    </section>
-
     <section id="gridSec" aria-labelledby="gridTitle">
       <div class="sec">
         <h2 id="gridTitle">전체 영상 앨범</h2>
@@ -224,7 +220,7 @@ h1 .dot{color:var(--coral)}
   </div>
 </div>
 
-<script src="videos.js?v=1"></script>
+<script src="videos.js?v=1.2"></script>
 <script>
 (function(){
   "use strict";
@@ -270,13 +266,14 @@ h1 .dot{color:var(--coral)}
     });
   }
 
-  var elChips = $("#chips"), elHeroSec = $("#heroSec"), elHeroSlot = $("#heroSlot"), elHeroMonth = $("#heroMonth"),
+  var elChips = $("#chips"),
       elGrid = $("#grid"), elSortBtn = $("#sortBtn"), elSortLabel = $("#sortLabel"), elEmpty = $("#emptyMsg"),
       elQ = $("#q"), elQClear = $("#qclear"), elVer = $("#ver"), elLock = $("#lockBtn"), elNote = $("#privacyNote");
 
   function tagOf(v){ return isShort(v) ? "쇼츠" : (v.who || ""); }
   function badgeOf(v){
     if (isShort(v)) return "Shorts";
+    if (v.kind && v.kind !== "드라이브 대기") return v.kind;
     if (v.isNew) return "NEW";
     return "";
   }
@@ -313,7 +310,8 @@ h1 .dot{color:var(--coral)}
   function cardHTML(v){
     var b = badgeOf(v);
     var thumb = thumbHTML(v, true);
-    return '<button type="button" class="vcard th-' + esc(v.theme || "coral") + '" data-video="' + esc(v.id) + '" aria-label="' + esc(v.title) + ' 재생">' +
+    var href = esc(v.link || "#");
+    return '<a class="vcard th-' + esc(v.theme || "coral") + '" href="' + href + '" target="_blank" rel="noopener" aria-label="' + esc(v.title) + ' 유튜브로 열기">' +
       '<span class="vthumb">' + thumb +
         '<span class="vtag">' + esc(tagOf(v)) + '</span>' +
         '<span class="play sm" aria-hidden="true">' + PLAY_SVG + '</span>' +
@@ -323,7 +321,7 @@ h1 .dot{color:var(--coral)}
         '<strong class="vtitle">' + esc(v.title) + '</strong>' +
         '<span class="vmeta">' + esc(fmtDate(v.date)) + ' · ' + esc(v.meta || v.who || "") + '</span>' +
       '</span>' +
-    '</button>';
+    '</a>';
   }
 
   function placeholderHTML(){
@@ -356,21 +354,9 @@ h1 .dot{color:var(--coral)}
         esc(c) + '<span class="n">' + n + '</span></button>';
     }).join("");
 
-    var list = qs.filter(function(v){ return inChip(v, state.chip); });
-    var hero = list.slice().sort(byNewest)[0] || null;
-    var rest = sorted(list.filter(function(v){ return v !== hero; }));
-
-    if (hero){
-      elHeroSec.hidden = false;
-      elHeroMonth.textContent = ymOf(hero.date);
-      elHeroSlot.innerHTML = heroHTML(hero);
-    } else {
-      elHeroSec.hidden = true;
-      elHeroSlot.innerHTML = "";
-    }
-
+    var list = sorted(qs.filter(function(v){ return inChip(v, state.chip); }));
     var ph = placeholderAllowed() ? placeholderHTML() : "";
-    elGrid.innerHTML = rest.map(cardHTML).join("") + ph;
+    elGrid.innerHTML = list.map(cardHTML).join("") + ph;
 
     if (list.length === 0){
       elEmpty.hidden = false;

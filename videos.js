@@ -32,7 +32,7 @@
      isNew     : true 면 NEW 배지 표시
    ============================================================ */
 window.SG_DATA = {
-  version: "1.1",
+  version: "1.2",
   updated: "2026-12-27",
   chips: ["전체", "서아", "건우", "학교·유치원", "체스대회"],
   videos: [
@@ -50,7 +50,7 @@ window.SG_DATA = {
       theme: "coral",
       heroBadge: "서아 · 송명초",
       heroCaption: "4학년 3반의 소중한 기록",
-      meta: "송명초 · 5:12",
+      meta: "송명초",
       memo: "유튜브 일부 공개 (원본은 드라이브 # [새채널] 보관)",
       isNew: true
     },
@@ -68,7 +68,7 @@ window.SG_DATA = {
       theme: "blue",
       heroBadge: "건우 · 꿈유치원",
       heroCaption: "꿈나래 5반의 하루",
-      meta: "유치원 · 4:53",
+      meta: "유치원",
       memo: "유튜브 일부 공개 (원본은 드라이브 # [새채널] 보관)",
       isNew: true
     },
