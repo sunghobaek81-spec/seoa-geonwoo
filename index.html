@@ -69,10 +69,13 @@ h1 .dot{color:var(--coral)}
 @media (min-width:720px){.chips{margin:0;padding:2px 0 3px;flex-wrap:wrap}}
 .chip{flex:none;display:inline-flex;align-items:center;height:38px;padding:0 14px;border:0;border-radius:999px;background:var(--chip);color:var(--chip-ink);font-size:13px;font-weight:700;letter-spacing:-.25px;white-space:nowrap;transition:background .15s,color .15s}
 .chip .n{margin-left:3px;font-size:11.5px;opacity:.58}
+.chip .n::before{content:"("}
+.chip .n::after{content:")"}
 @media (max-width:430px){
-  .chips{gap:5px}
+  .chips{gap:4px}
   .chip{height:36px;padding:0 9px;font-size:11.5px;letter-spacing:-.3px}
-  .chip .n{margin-left:1px;font-size:10px}
+  .chip .n{margin-left:3px;font-size:10px}
+  .chip .n::before,.chip .n::after{content:""}
 }
 .chip[data-chip="서아"]{background:#FFE8E1;color:#C94A2B}
 .chip[data-chip="건우"]{background:#E3F2FD;color:#1A659E}
@@ -350,7 +353,7 @@ h1 .dot{color:var(--coral)}
       var n = qs.filter(function(v){ return inChip(v, c); }).length;
       var active = state.chip === c;
       return '<button type="button" class="chip' + (active ? ' active' : '') + '" data-chip="' + esc(c) + '" aria-pressed="' + active + '">' +
-        esc(c) + '<span class="n">(' + n + ')</span></button>';
+        esc(c) + '<span class="n">' + n + '</span></button>';
     }).join("");
 
     var list = qs.filter(function(v){ return inChip(v, state.chip); });
