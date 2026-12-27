@@ -84,18 +84,22 @@ h1 .dot{color:var(--coral)}
 .sort svg{width:10px;height:10px;fill:#A59A8E;transition:transform .2s}
 .sort.asc svg{transform:rotate(180deg)}
 
-/* 썸네일 그라데이션 (이미지가 없거나 로드 실패하면 이 색이 그대로 보인다) */
-.th-coral{background:linear-gradient(180deg,#FFAE88 0%,#F98A6B 48%,#F25A50 100%)}
-.th-blue{background:linear-gradient(180deg,#7CC3F7 0%,#4C9CEE 50%,#2684E2 100%)}
-.th-yellow{background:linear-gradient(180deg,#FFD755 0%,#FFC228 50%,#F5A812 100%)}
-.th-mint{background:linear-gradient(180deg,#5CDBB6 0%,#3ACCA2 50%,#20B48A 100%)}
-.th-purple{background:linear-gradient(180deg,#B79DFD 0%,#9A7AF8 50%,#805AF2 100%)}
+/* 썸네일 그라데이션 (이미지가 없거나 로드 실패하면 썸네일 칸에 이 색이 그대로 보인다) */
+.th-coral{--th:linear-gradient(180deg,#FFAE88 0%,#F98A6B 48%,#F25A50 100%)}
+.th-blue{--th:linear-gradient(180deg,#7CC3F7 0%,#4C9CEE 50%,#2684E2 100%)}
+.th-yellow{--th:linear-gradient(180deg,#FFD755 0%,#FFC228 50%,#F5A812 100%)}
+.th-mint{--th:linear-gradient(180deg,#5CDBB6 0%,#3ACCA2 50%,#20B48A 100%)}
+.th-purple{--th:linear-gradient(180deg,#B79DFD 0%,#9A7AF8 50%,#805AF2 100%)}
+.hero-thumb,.vthumb{background:var(--th,#F5EFE6)}
 
 /* 히어로 카드 */
 .hero-sec[hidden]{display:none}
 .hero{display:block;width:100%;padding:0;border:1.5px solid var(--line);border-radius:26px;overflow:hidden;background:#fff;text-align:left;box-shadow:0 10px 26px -14px rgba(150,100,60,.28);animation:rise .3s ease both}
 .hero-thumb{position:relative;display:block;aspect-ratio:704/320;overflow:hidden}
 .hero-thumb img,.vthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.tbg{filter:blur(16px) saturate(1.15);transform:scale(1.45)}
+.tfg{position:absolute;z-index:1;left:50%;top:0;height:100%;aspect-ratio:9/16;transform:translateX(-50%);overflow:hidden;display:block;box-shadow:0 0 16px rgba(0,0,0,.22)}
+.tfg img{object-fit:cover}
 .hero-thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.24) 100%);pointer-events:none}
 .h-pill,.h-new,.h-cap,.play{position:absolute;z-index:2}
 .h-pill{left:14px;top:13px;background:rgba(255,255,255,.96);color:#C94A2B;font-size:12px;font-weight:800;letter-spacing:-.2px;padding:5px 12px;border-radius:999px}
@@ -269,11 +273,20 @@ h1 .dot{color:var(--coral)}
     return "";
   }
 
+  function thumbHTML(v, lazy){
+    if (!v.thumb) return "";
+    var l = lazy ? ' loading="lazy"' : '';
+    var src = ' src="' + esc(v.thumb) + '" alt=""' + l + ' decoding="async"';
+    if (isShort(v)){
+      return '<img class="tbg"' + src + ' onerror="this.remove()">' +
+             '<span class="tfg"><img' + src + ' onerror="this.parentNode.remove()"></span>';
+    }
+    return '<img class="tfull"' + src + ' onerror="this.remove()">';
+  }
+
   function heroHTML(v){
     var badge = v.heroBadge || ((v.who || "") + " · " + (v.meta || ""));
-    var thumb = v.thumb
-      ? '<img src="' + esc(v.thumb) + '" alt="" decoding="async" onerror="this.remove()">'
-      : "";
+    var thumb = thumbHTML(v, false);
     return '<button type="button" class="hero th-' + esc(v.theme || "coral") + '" data-video="' + esc(v.id) + '" aria-label="' + esc(v.title) + ' 재생">' +
       '<span class="hero-thumb">' + thumb +
         '<span class="h-pill">' + esc(badge) + '</span>' +
@@ -291,9 +304,7 @@ h1 .dot{color:var(--coral)}
 
   function cardHTML(v){
     var b = badgeOf(v);
-    var thumb = v.thumb
-      ? '<img src="' + esc(v.thumb) + '" alt="" loading="lazy" decoding="async" onerror="this.remove()">'
-      : "";
+    var thumb = thumbHTML(v, true);
     return '<button type="button" class="vcard th-' + esc(v.theme || "coral") + '" data-video="' + esc(v.id) + '" aria-label="' + esc(v.title) + ' 재생">' +
       '<span class="vthumb">' + thumb +
         '<span class="vtag">' + esc(tagOf(v)) + '</span>' +
